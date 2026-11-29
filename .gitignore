@@ -6,3 +6,6 @@
 .venv/
 tools/text_tool/fonts/*
 !tools/text_tool/fonts/.gitkeep
+
+# pinned security scanners (tools/security/install_tools.sh)
+tools/.bin/

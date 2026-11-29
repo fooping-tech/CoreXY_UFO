@@ -1,0 +1,17 @@
+# Gitleaks configuration (commit-time, push-time and history scans).
+# Default rules + the in-house key format shared with CoreXY_UFO_Game.
+title = "CoreXY_UFO"
+
+[extend]
+useDefault = true
+
+# In-house API key format: cxufo_live_<32 alnum> or cxufo_test_<32 alnum>.
+[[rules]]
+id = "cxufo-api-key"
+description = "CoreXY UFO in-house API key"
+regex = '''\bcxufo_(?:live|test)_[A-Za-z0-9]{32}\b'''
+keywords = ["cxufo_"]
+
+# Exceptions: never allow-list a real secret (rotate it instead). For a false
+# positive add its fingerprint to .gitleaksignore with a comment
+# "# reason: ... / expires: YYYY-MM-DD / owner: ..." and get it reviewed.

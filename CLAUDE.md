@@ -10,4 +10,4 @@
 - PR を作る前に `.claude/skills/dev/scripts/verify.sh` を実行し、実機テストの結果を PR 本文に書く。
 - マージはユーザーの明示的な承認を得てから行う。CI の成功を確認する。
 - force push、`reset --hard`、`branch -D` などの破壊的な git 操作をしない(`.claude/hooks/git-guard.sh` が止める)。
-- 認証情報、秘密鍵、トークンをコミットしない。
+- 認証情報、秘密鍵、トークンをコミットしない。commit 前と push 前に gitleaks が動く(`.pre-commit-config.yaml`)。新しいチェックアウトでは最初に `tools/security/setup.sh`。`--no-verify` で回避しない。
